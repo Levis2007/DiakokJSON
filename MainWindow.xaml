@@ -13,6 +13,23 @@
         </Grid.ColumnDefinitions>
         <StackPanel>
             <Button Content="JSON fájl feldolgozása" Margin="5" Click="feldolgozas"/>
+            <Label Content="Vezetéknév:"/>
+            <TextBox x:Name="vezeteknev" Margin="5"/>
+            <Label Content="Keresztnév:"/>
+            <TextBox x:Name="keresztnev" Margin="5"/>
+            <Label Content="Telefonszám:"/>
+            <TextBox x:Name="telefon" Margin="5"/>
+            <Label Content="E-mail:"/>
+            <TextBox x:Name="email" Margin="5"/>
+            <Label Content="Zsebpénz:"/>
+            <TextBox x:Name="zsebpenz" Margin="5"/>
+            <Label Content="Telefontípus:"/>
+            <ComboBox x:Name="telefontipus">
+                <ComboBoxItem Content="IPhone"/>
+                <ComboBoxItem Content="Android"/>
+                <ComboBoxItem Content="egyéb"/>
+            </ComboBox>
+            <Button Content="Hozzáadás" Margin="5" Click="hozzaadas"/>
         </StackPanel>
         <DataGrid x:Name="dataGrid" Grid.Column="1"></DataGrid>
     </Grid>

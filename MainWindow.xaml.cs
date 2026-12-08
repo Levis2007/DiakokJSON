@@ -1,6 +1,7 @@
 ﻿using System.IO;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -27,10 +28,11 @@ namespace DiakokJSON
             public int zsebpénz { get; set; }
             public String telefontípus { get; set; }
 
-            public Diak(Nev név, string telefonszám, int zsebpénz, string telefontípus)
+            public Diak(Nev név, string telefonszám, string emailcím, int zsebpénz, string telefontípus)
             {
                 this.név = név;
                 this.telefonszám = telefonszám;
+                this.emailcím = emailcím;
                 this.zsebpénz = zsebpénz;
                 this.telefontípus = telefontípus;
             }
@@ -59,12 +61,37 @@ namespace DiakokJSON
             InitializeComponent();
         }
 
+        List<Diak> diakok;
+
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
             string jsonfile = File.ReadAllText("diakok.json");
             //MessageBox.Show(jsonfile);
-            List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
+            diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
             dataGrid.ItemsSource = diakok;
+        }
+
+        private void hozzaadas(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Nev nev = new Nev(keresztnev.Text, vezeteknev.Text);
+                Diak ujdiak = new Diak(nev, telefon.Text, email.Text, int.Parse(zsebpenz.Text), telefontipus.Text);
+                diakok.Add(ujdiak);
+                dataGrid.Items.Refresh();
+                var options = new JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+                };
+                string fajlba = JsonSerializer.Serialize<List<Diak>>(diakok, options);
+                File.WriteAllText("diakok.json", fajlba);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+
         }
     }
 }
