@@ -45,6 +45,11 @@ namespace DiakokJSON
                 this.keresztnév = keresztnév;
                 this.vezetéknév = vezetéknév;
             }
+
+            public override string? ToString()
+            {
+                return vezetéknév + " " + keresztnév;
+            }
         }
 
 
@@ -57,8 +62,9 @@ namespace DiakokJSON
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
             string jsonfile = File.ReadAllText("diakok.json");
-            MessageBox.Show(jsonfile);
+            //MessageBox.Show(jsonfile);
             List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
+            dataGrid.ItemsSource = diakok;
         }
     }
 }
