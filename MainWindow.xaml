@@ -30,6 +30,7 @@
                 <ComboBoxItem Content="egyéb"/>
             </ComboBox>
             <Button Content="Hozzáadás" Margin="5" Click="hozzaadas"/>
+            <Button Content="Törlés" Margin="5" Click="torles"/>
         </StackPanel>
         <DataGrid x:Name="dataGrid" Grid.Column="1"></DataGrid>
     </Grid>

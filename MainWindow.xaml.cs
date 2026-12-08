@@ -78,20 +78,35 @@ namespace DiakokJSON
                 Nev nev = new Nev(keresztnev.Text, vezeteknev.Text);
                 Diak ujdiak = new Diak(nev, telefon.Text, email.Text, int.Parse(zsebpenz.Text), telefontipus.Text);
                 diakok.Add(ujdiak);
+                jsonkiiras();
                 dataGrid.Items.Refresh();
-                var options = new JsonSerializerOptions
-                {
-                    WriteIndented = true,
-                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-                };
-                string fajlba = JsonSerializer.Serialize<List<Diak>>(diakok, options);
-                File.WriteAllText("diakok.json", fajlba);
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
+        }
+
+        private void jsonkiiras()
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajlba = JsonSerializer.Serialize<List<Diak>>(diakok, options);
+            File.WriteAllText("diakok.json", fajlba);
+        }
+
+        private void torles(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                diakok.Remove((Diak)dataGrid.SelectedItem);
+                dataGrid.Items.Refresh();
+                jsonkiiras();
+            }
         }
     }
 }
