@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiakokJSON"
         mc:Ignorable="d"
-        Title="Diákok" Height="450" Width="800">
+        Title="Diákok" Height="500" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"/>
@@ -31,7 +31,8 @@
             </ComboBox>
             <Button Content="Hozzáadás" Margin="5" Click="hozzaadas"/>
             <Button Content="Törlés" Margin="5" Click="torles"/>
+            <Button Content="Módosítás" Margin="5" Click="modositas"/>
         </StackPanel>
-        <DataGrid x:Name="dataGrid" Grid.Column="1"></DataGrid>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" SelectionChanged="betoltes"></DataGrid>
     </Grid>
 </Window>

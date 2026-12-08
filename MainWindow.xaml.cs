@@ -26,7 +26,7 @@ namespace DiakokJSON
             public String telefonszám { get; set; }
             public String emailcím { get; set; }
             public int zsebpénz { get; set; }
-            public String telefontípus { get; set; }
+            public String telefonTípus { get; set; }
 
             public Diak(Nev név, string telefonszám, string emailcím, int zsebpénz, string telefontípus)
             {
@@ -34,7 +34,7 @@ namespace DiakokJSON
                 this.telefonszám = telefonszám;
                 this.emailcím = emailcím;
                 this.zsebpénz = zsebpénz;
-                this.telefontípus = telefontípus;
+                this.telefonTípus = telefontípus;
             }
         }
 
@@ -107,6 +107,39 @@ namespace DiakokJSON
                 dataGrid.Items.Refresh();
                 jsonkiiras();
             }
+        }
+
+        private void betoltes(object sender, SelectionChangedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                Diak d = (Diak)dataGrid.SelectedItem;
+                vezeteknev.Text = d.név.vezetéknév;
+                keresztnev.Text = d.név.keresztnév;
+                telefon.Text = d.telefonszám;
+                email.Text = d.emailcím;
+                zsebpenz.Text = ""+d.zsebpénz;
+                foreach (ComboBoxItem item in telefontipus.Items)
+                {
+                    if (item.Content.ToString().ToLower() == d.telefonTípus.ToLower())
+                    {
+                        telefontipus.SelectedItem = item;
+                        break;
+                    }
+                }
+            }
+        }
+
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+            torles(sender, e);
+            hozzaadas(sender, e);
+            vezeteknev.Text = "";
+            keresztnev.Text = "";
+            telefon.Text = "";
+            email.Text = "";
+            zsebpenz.Text = "";
+            telefontipus.SelectedIndex = -1;
         }
     }
 }
